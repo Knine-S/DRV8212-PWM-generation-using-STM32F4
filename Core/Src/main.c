@@ -56,7 +56,7 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 /* IN1 = TIM2_CH3 = PA2
-   IN2 = TIM2_CH1 = PA0                    */
+   IN2 = TIM2_CH1 = PA0 */
 
 void XP_SetDuty(uint8_t percent)
 {
@@ -74,7 +74,7 @@ void XN_SetDuty(uint8_t percent)
 
 void Torque_Forward(uint8_t speed)
 {
-    /* IN1 = HIGH (100%), IN2 = PWM — boss's method, slow decay */
+    /* IN1 = HIGH (100%), IN2 = PWM */
     XN_SetDuty(100);   /* IN1 fully HIGH */
     XP_SetDuty(speed); /* IN2 = PWM */
 }
@@ -88,7 +88,7 @@ void Torque_Reverse(uint8_t speed)
 
 void Torque_Stop(void)
 {
-    /* Coast — both LOW, device goes to sleep after ~1ms */
+    /* Both LOW, device goes to sleep after ~1ms */
     XP_SetDuty(0);
     XN_SetDuty(0);
 }
