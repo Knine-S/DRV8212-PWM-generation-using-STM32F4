@@ -74,7 +74,7 @@ void XN_SetDuty(uint8_t percent)
 
 void Torque_Forward(uint8_t speed)
 {
-    /* IN1 = HIGH (100%), IN2 = PWM — boss's method, slow decay */
+    /* IN1 = HIGH (100%), IN2 = PWM */
     XN_SetDuty(100);   /* IN1 fully HIGH */
     XP_SetDuty(speed); /* IN2 = PWM */
 }
