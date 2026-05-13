@@ -69,6 +69,8 @@ Discarded input sections
  .text          0x00000000        0x0 build/main.o
  .data          0x00000000        0x0 build/main.o
  .bss           0x00000000        0x0 build/main.o
+ .text.Torque_Set
+                0x00000000       0x26 build/main.o
  .text          0x00000000        0x0 build/gpio.o
  .data          0x00000000        0x0 build/gpio.o
  .bss           0x00000000        0x0 build/gpio.o
@@ -545,6 +547,8 @@ Discarded input sections
                 0x00000000      0x134 build/stm32f4xx_hal_gpio.o
  .text.HAL_GPIO_ReadPin
                 0x00000000        0xe build/stm32f4xx_hal_gpio.o
+ .text.HAL_GPIO_WritePin
+                0x00000000        0xc build/stm32f4xx_hal_gpio.o
  .text.HAL_GPIO_TogglePin
                 0x00000000       0x12 build/stm32f4xx_hal_gpio.o
  .text.HAL_GPIO_LockPin
@@ -1185,7 +1189,7 @@ LOAD C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-non
                 0x08000000                g_pfnVectors
                 0x08000188                        . = ALIGN (0x4)
 
-.text           0x08000188     0x1888
+.text           0x08000188     0x1890
                 0x08000188                        . = ALIGN (0x4)
  *(.text)
  .text          0x08000188       0x30 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_aeabi_uldivmod.o)
@@ -1202,20 +1206,36 @@ LOAD C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-non
                 0x080001fc       0x28 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  .text.frame_dummy
                 0x08000224       0x24 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
- .text.Motor_SetDuty
-                0x08000248       0x28 build/main.o
-                0x08000248                Motor_SetDuty
+ .text.XP_SetDuty
+                0x08000248       0x24 build/main.o
+                0x08000248                XP_SetDuty
+ .text.XN_SetDuty
+                0x0800026c       0x24 build/main.o
+                0x0800026c                XN_SetDuty
+ .text.Torque_Forward
+                0x08000290       0x12 build/main.o
+                0x08000290                Torque_Forward
+ .text.Torque_Reverse
+                0x080002a2       0x12 build/main.o
+                0x080002a2                Torque_Reverse
+ .text.Torque_Stop
+                0x080002b4       0x10 build/main.o
+                0x080002b4                Torque_Stop
+ .text.Torque_Brake
+                0x080002c4       0x1a build/main.o
+                0x080002c4                Torque_Brake
  .text.Error_Handler
-                0x08000270        0x4 build/main.o
-                0x08000270                Error_Handler
+                0x080002de        0x4 build/main.o
+                0x080002de                Error_Handler
+ *fill*         0x080002e2        0x2 
  .text.SystemClock_Config
-                0x08000274       0xa4 build/main.o
-                0x08000274                SystemClock_Config
- .text.main     0x08000318       0x94 build/main.o
-                0x08000318                main
+                0x080002e4       0xa4 build/main.o
+                0x080002e4                SystemClock_Config
+ .text.main     0x08000388       0x54 build/main.o
+                0x08000388                main
  .text.MX_GPIO_Init
-                0x080003ac       0x68 build/gpio.o
-                0x080003ac                MX_GPIO_Init
+                0x080003dc       0x38 build/gpio.o
+                0x080003dc                MX_GPIO_Init
  .text.HAL_TIM_Base_MspInit
                 0x08000414       0x2c build/tim.o
                 0x08000414                HAL_TIM_Base_MspInit
@@ -1223,306 +1243,303 @@ LOAD C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-non
                 0x08000440       0x54 build/tim.o
                 0x08000440                HAL_TIM_MspPostInit
  .text.MX_TIM2_Init
-                0x08000494       0xa8 build/tim.o
+                0x08000494       0xbc build/tim.o
                 0x08000494                MX_TIM2_Init
  .text.NMI_Handler
-                0x0800053c        0x2 build/stm32f4xx_it.o
-                0x0800053c                NMI_Handler
+                0x08000550        0x2 build/stm32f4xx_it.o
+                0x08000550                NMI_Handler
  .text.HardFault_Handler
-                0x0800053e        0x2 build/stm32f4xx_it.o
-                0x0800053e                HardFault_Handler
+                0x08000552        0x2 build/stm32f4xx_it.o
+                0x08000552                HardFault_Handler
  .text.MemManage_Handler
-                0x08000540        0x2 build/stm32f4xx_it.o
-                0x08000540                MemManage_Handler
+                0x08000554        0x2 build/stm32f4xx_it.o
+                0x08000554                MemManage_Handler
  .text.BusFault_Handler
-                0x08000542        0x2 build/stm32f4xx_it.o
-                0x08000542                BusFault_Handler
+                0x08000556        0x2 build/stm32f4xx_it.o
+                0x08000556                BusFault_Handler
  .text.UsageFault_Handler
-                0x08000544        0x2 build/stm32f4xx_it.o
-                0x08000544                UsageFault_Handler
+                0x08000558        0x2 build/stm32f4xx_it.o
+                0x08000558                UsageFault_Handler
  .text.SVC_Handler
-                0x08000546        0x2 build/stm32f4xx_it.o
-                0x08000546                SVC_Handler
+                0x0800055a        0x2 build/stm32f4xx_it.o
+                0x0800055a                SVC_Handler
  .text.DebugMon_Handler
-                0x08000548        0x2 build/stm32f4xx_it.o
-                0x08000548                DebugMon_Handler
+                0x0800055c        0x2 build/stm32f4xx_it.o
+                0x0800055c                DebugMon_Handler
  .text.PendSV_Handler
-                0x0800054a        0x2 build/stm32f4xx_it.o
-                0x0800054a                PendSV_Handler
+                0x0800055e        0x2 build/stm32f4xx_it.o
+                0x0800055e                PendSV_Handler
  .text.SysTick_Handler
-                0x0800054c        0x8 build/stm32f4xx_it.o
-                0x0800054c                SysTick_Handler
+                0x08000560        0x8 build/stm32f4xx_it.o
+                0x08000560                SysTick_Handler
  .text.HAL_MspInit
-                0x08000554       0x38 build/stm32f4xx_hal_msp.o
-                0x08000554                HAL_MspInit
+                0x08000568       0x38 build/stm32f4xx_hal_msp.o
+                0x08000568                HAL_MspInit
  .text.TIM_OC1_SetConfig
-                0x0800058c       0x70 build/stm32f4xx_hal_tim.o
+                0x080005a0       0x70 build/stm32f4xx_hal_tim.o
  .text.TIM_OC3_SetConfig
-                0x080005fc       0x70 build/stm32f4xx_hal_tim.o
+                0x08000610       0x70 build/stm32f4xx_hal_tim.o
  .text.TIM_OC4_SetConfig
-                0x0800066c       0x50 build/stm32f4xx_hal_tim.o
+                0x08000680       0x50 build/stm32f4xx_hal_tim.o
  .text.TIM_TI1_ConfigInputStage
-                0x080006bc       0x26 build/stm32f4xx_hal_tim.o
+                0x080006d0       0x26 build/stm32f4xx_hal_tim.o
  .text.TIM_TI2_ConfigInputStage
-                0x080006e2       0x28 build/stm32f4xx_hal_tim.o
+                0x080006f6       0x28 build/stm32f4xx_hal_tim.o
  .text.TIM_ITRx_SetConfig
-                0x0800070a       0x10 build/stm32f4xx_hal_tim.o
+                0x0800071e       0x10 build/stm32f4xx_hal_tim.o
  .text.HAL_TIM_PWM_MspInit
-                0x0800071a        0x2 build/stm32f4xx_hal_tim.o
-                0x0800071a                HAL_TIM_PWM_MspInit
+                0x0800072e        0x2 build/stm32f4xx_hal_tim.o
+                0x0800072e                HAL_TIM_PWM_MspInit
  .text.TIM_Base_SetConfig
-                0x0800071c       0xd0 build/stm32f4xx_hal_tim.o
-                0x0800071c                TIM_Base_SetConfig
+                0x08000730       0xd0 build/stm32f4xx_hal_tim.o
+                0x08000730                TIM_Base_SetConfig
  .text.HAL_TIM_Base_Init
-                0x080007ec       0x58 build/stm32f4xx_hal_tim.o
-                0x080007ec                HAL_TIM_Base_Init
+                0x08000800       0x58 build/stm32f4xx_hal_tim.o
+                0x08000800                HAL_TIM_Base_Init
  .text.HAL_TIM_PWM_Init
-                0x08000844       0x58 build/stm32f4xx_hal_tim.o
-                0x08000844                HAL_TIM_PWM_Init
+                0x08000858       0x58 build/stm32f4xx_hal_tim.o
+                0x08000858                HAL_TIM_PWM_Init
  .text.TIM_OC2_SetConfig
-                0x0800089c       0x70 build/stm32f4xx_hal_tim.o
-                0x0800089c                TIM_OC2_SetConfig
+                0x080008b0       0x70 build/stm32f4xx_hal_tim.o
+                0x080008b0                TIM_OC2_SetConfig
  .text.HAL_TIM_PWM_ConfigChannel
-                0x0800090c       0xdc build/stm32f4xx_hal_tim.o
-                0x0800090c                HAL_TIM_PWM_ConfigChannel
+                0x08000920       0xdc build/stm32f4xx_hal_tim.o
+                0x08000920                HAL_TIM_PWM_ConfigChannel
  .text.TIM_ETR_SetConfig
-                0x080009e8       0x1a build/stm32f4xx_hal_tim.o
-                0x080009e8                TIM_ETR_SetConfig
+                0x080009fc       0x1a build/stm32f4xx_hal_tim.o
+                0x080009fc                TIM_ETR_SetConfig
  .text.HAL_TIM_ConfigClockSource
-                0x08000a02       0xfe build/stm32f4xx_hal_tim.o
-                0x08000a02                HAL_TIM_ConfigClockSource
+                0x08000a16       0xfe build/stm32f4xx_hal_tim.o
+                0x08000a16                HAL_TIM_ConfigClockSource
  .text.TIM_CCxChannelCmd
-                0x08000b00       0x1e build/stm32f4xx_hal_tim.o
-                0x08000b00                TIM_CCxChannelCmd
- *fill*         0x08000b1e        0x2 
+                0x08000b14       0x1e build/stm32f4xx_hal_tim.o
+                0x08000b14                TIM_CCxChannelCmd
+ *fill*         0x08000b32        0x2 
  .text.HAL_TIM_PWM_Start
-                0x08000b20       0xfc build/stm32f4xx_hal_tim.o
-                0x08000b20                HAL_TIM_PWM_Start
+                0x08000b34       0xfc build/stm32f4xx_hal_tim.o
+                0x08000b34                HAL_TIM_PWM_Start
  .text.HAL_TIMEx_MasterConfigSynchronization
-                0x08000c1c       0x8c build/stm32f4xx_hal_tim_ex.o
-                0x08000c1c                HAL_TIMEx_MasterConfigSynchronization
+                0x08000c30       0x8c build/stm32f4xx_hal_tim_ex.o
+                0x08000c30                HAL_TIMEx_MasterConfigSynchronization
  .text.HAL_RCC_OscConfig
-                0x08000ca8      0x3f8 build/stm32f4xx_hal_rcc.o
-                0x08000ca8                HAL_RCC_OscConfig
+                0x08000cbc      0x3f8 build/stm32f4xx_hal_rcc.o
+                0x08000cbc                HAL_RCC_OscConfig
  .text.HAL_RCC_GetSysClockFreq
-                0x080010a0       0xa8 build/stm32f4xx_hal_rcc.o
-                0x080010a0                HAL_RCC_GetSysClockFreq
+                0x080010b4       0xa8 build/stm32f4xx_hal_rcc.o
+                0x080010b4                HAL_RCC_GetSysClockFreq
  .text.HAL_RCC_ClockConfig
-                0x08001148      0x160 build/stm32f4xx_hal_rcc.o
-                0x08001148                HAL_RCC_ClockConfig
+                0x0800115c      0x160 build/stm32f4xx_hal_rcc.o
+                0x0800115c                HAL_RCC_ClockConfig
  .text.HAL_GPIO_Init
-                0x080012a8      0x1ec build/stm32f4xx_hal_gpio.o
-                0x080012a8                HAL_GPIO_Init
- .text.HAL_GPIO_WritePin
-                0x08001494        0xc build/stm32f4xx_hal_gpio.o
-                0x08001494                HAL_GPIO_WritePin
+                0x080012bc      0x1ec build/stm32f4xx_hal_gpio.o
+                0x080012bc                HAL_GPIO_Init
  .text.__NVIC_SetPriority
-                0x080014a0       0x28 build/stm32f4xx_hal_cortex.o
+                0x080014a8       0x28 build/stm32f4xx_hal_cortex.o
  .text.NVIC_EncodePriority
-                0x080014c8       0x3e build/stm32f4xx_hal_cortex.o
- *fill*         0x08001506        0x2 
+                0x080014d0       0x3e build/stm32f4xx_hal_cortex.o
+ *fill*         0x0800150e        0x2 
  .text.HAL_NVIC_SetPriorityGrouping
-                0x08001508       0x24 build/stm32f4xx_hal_cortex.o
-                0x08001508                HAL_NVIC_SetPriorityGrouping
+                0x08001510       0x24 build/stm32f4xx_hal_cortex.o
+                0x08001510                HAL_NVIC_SetPriorityGrouping
  .text.HAL_NVIC_SetPriority
-                0x0800152c       0x20 build/stm32f4xx_hal_cortex.o
-                0x0800152c                HAL_NVIC_SetPriority
+                0x08001534       0x20 build/stm32f4xx_hal_cortex.o
+                0x08001534                HAL_NVIC_SetPriority
  .text.HAL_SYSTICK_Config
-                0x0800154c       0x28 build/stm32f4xx_hal_cortex.o
-                0x0800154c                HAL_SYSTICK_Config
+                0x08001554       0x28 build/stm32f4xx_hal_cortex.o
+                0x08001554                HAL_SYSTICK_Config
  .text.HAL_InitTick
-                0x08001574       0x4c build/stm32f4xx_hal.o
-                0x08001574                HAL_InitTick
+                0x0800157c       0x4c build/stm32f4xx_hal.o
+                0x0800157c                HAL_InitTick
  .text.HAL_Init
-                0x080015c0       0x34 build/stm32f4xx_hal.o
-                0x080015c0                HAL_Init
+                0x080015c8       0x34 build/stm32f4xx_hal.o
+                0x080015c8                HAL_Init
  .text.HAL_IncTick
-                0x080015f4       0x18 build/stm32f4xx_hal.o
-                0x080015f4                HAL_IncTick
+                0x080015fc       0x18 build/stm32f4xx_hal.o
+                0x080015fc                HAL_IncTick
  .text.HAL_GetTick
-                0x0800160c        0xc build/stm32f4xx_hal.o
-                0x0800160c                HAL_GetTick
+                0x08001614        0xc build/stm32f4xx_hal.o
+                0x08001614                HAL_GetTick
  .text.HAL_Delay
-                0x08001618       0x28 build/stm32f4xx_hal.o
-                0x08001618                HAL_Delay
+                0x08001620       0x28 build/stm32f4xx_hal.o
+                0x08001620                HAL_Delay
  .text.SystemInit
-                0x08001640       0x14 build/system_stm32f4xx.o
-                0x08001640                SystemInit
+                0x08001648       0x14 build/system_stm32f4xx.o
+                0x08001648                SystemInit
  .text.Reset_Handler
-                0x08001654       0x50 build/startup_stm32f407xx.o
-                0x08001654                Reset_Handler
+                0x0800165c       0x50 build/startup_stm32f407xx.o
+                0x0800165c                Reset_Handler
  .text.Default_Handler
-                0x080016a4        0x2 build/startup_stm32f407xx.o
-                0x080016a4                RTC_Alarm_IRQHandler
-                0x080016a4                HASH_RNG_IRQHandler
-                0x080016a4                EXTI2_IRQHandler
-                0x080016a4                TIM8_CC_IRQHandler
-                0x080016a4                TIM1_CC_IRQHandler
-                0x080016a4                DMA2_Stream5_IRQHandler
-                0x080016a4                DMA1_Stream5_IRQHandler
-                0x080016a4                PVD_IRQHandler
-                0x080016a4                SDIO_IRQHandler
-                0x080016a4                TAMP_STAMP_IRQHandler
-                0x080016a4                CAN2_RX1_IRQHandler
-                0x080016a4                EXTI3_IRQHandler
-                0x080016a4                TIM8_TRG_COM_TIM14_IRQHandler
-                0x080016a4                TIM1_UP_TIM10_IRQHandler
-                0x080016a4                TIM8_UP_TIM13_IRQHandler
-                0x080016a4                I2C3_ER_IRQHandler
-                0x080016a4                EXTI0_IRQHandler
-                0x080016a4                I2C2_EV_IRQHandler
-                0x080016a4                DMA1_Stream2_IRQHandler
-                0x080016a4                CAN1_RX0_IRQHandler
-                0x080016a4                FPU_IRQHandler
-                0x080016a4                OTG_HS_WKUP_IRQHandler
-                0x080016a4                CAN2_SCE_IRQHandler
-                0x080016a4                DMA2_Stream2_IRQHandler
-                0x080016a4                SPI1_IRQHandler
-                0x080016a4                TIM6_DAC_IRQHandler
-                0x080016a4                TIM1_BRK_TIM9_IRQHandler
-                0x080016a4                DCMI_IRQHandler
-                0x080016a4                CAN2_RX0_IRQHandler
-                0x080016a4                DMA2_Stream3_IRQHandler
-                0x080016a4                USART6_IRQHandler
-                0x080016a4                USART3_IRQHandler
-                0x080016a4                CAN1_RX1_IRQHandler
-                0x080016a4                UART5_IRQHandler
-                0x080016a4                DMA2_Stream0_IRQHandler
-                0x080016a4                TIM4_IRQHandler
-                0x080016a4                I2C1_EV_IRQHandler
-                0x080016a4                DMA1_Stream6_IRQHandler
-                0x080016a4                DMA1_Stream1_IRQHandler
-                0x080016a4                UART4_IRQHandler
-                0x080016a4                TIM3_IRQHandler
-                0x080016a4                RCC_IRQHandler
-                0x080016a4                TIM8_BRK_TIM12_IRQHandler
-                0x080016a4                Default_Handler
-                0x080016a4                EXTI15_10_IRQHandler
-                0x080016a4                ADC_IRQHandler
-                0x080016a4                DMA1_Stream7_IRQHandler
-                0x080016a4                TIM7_IRQHandler
-                0x080016a4                CAN2_TX_IRQHandler
-                0x080016a4                TIM5_IRQHandler
-                0x080016a4                DMA2_Stream7_IRQHandler
-                0x080016a4                I2C3_EV_IRQHandler
-                0x080016a4                EXTI9_5_IRQHandler
-                0x080016a4                RTC_WKUP_IRQHandler
-                0x080016a4                ETH_WKUP_IRQHandler
-                0x080016a4                SPI2_IRQHandler
-                0x080016a4                OTG_HS_EP1_IN_IRQHandler
-                0x080016a4                DMA1_Stream0_IRQHandler
-                0x080016a4                CAN1_TX_IRQHandler
-                0x080016a4                EXTI4_IRQHandler
-                0x080016a4                FSMC_IRQHandler
-                0x080016a4                ETH_IRQHandler
-                0x080016a4                OTG_HS_EP1_OUT_IRQHandler
-                0x080016a4                WWDG_IRQHandler
-                0x080016a4                TIM2_IRQHandler
-                0x080016a4                OTG_FS_WKUP_IRQHandler
-                0x080016a4                TIM1_TRG_COM_TIM11_IRQHandler
-                0x080016a4                OTG_HS_IRQHandler
-                0x080016a4                EXTI1_IRQHandler
-                0x080016a4                USART2_IRQHandler
-                0x080016a4                I2C2_ER_IRQHandler
-                0x080016a4                DMA2_Stream1_IRQHandler
-                0x080016a4                CAN1_SCE_IRQHandler
-                0x080016a4                FLASH_IRQHandler
-                0x080016a4                DMA2_Stream4_IRQHandler
-                0x080016a4                USART1_IRQHandler
-                0x080016a4                OTG_FS_IRQHandler
-                0x080016a4                SPI3_IRQHandler
-                0x080016a4                DMA1_Stream4_IRQHandler
-                0x080016a4                I2C1_ER_IRQHandler
-                0x080016a4                DMA2_Stream6_IRQHandler
-                0x080016a4                DMA1_Stream3_IRQHandler
- .text.memset   0x080016a6       0x10 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
-                0x080016a6                memset
- *fill*         0x080016b6        0x2 
+                0x080016ac        0x2 build/startup_stm32f407xx.o
+                0x080016ac                RTC_Alarm_IRQHandler
+                0x080016ac                HASH_RNG_IRQHandler
+                0x080016ac                EXTI2_IRQHandler
+                0x080016ac                TIM8_CC_IRQHandler
+                0x080016ac                TIM1_CC_IRQHandler
+                0x080016ac                DMA2_Stream5_IRQHandler
+                0x080016ac                DMA1_Stream5_IRQHandler
+                0x080016ac                PVD_IRQHandler
+                0x080016ac                SDIO_IRQHandler
+                0x080016ac                TAMP_STAMP_IRQHandler
+                0x080016ac                CAN2_RX1_IRQHandler
+                0x080016ac                EXTI3_IRQHandler
+                0x080016ac                TIM8_TRG_COM_TIM14_IRQHandler
+                0x080016ac                TIM1_UP_TIM10_IRQHandler
+                0x080016ac                TIM8_UP_TIM13_IRQHandler
+                0x080016ac                I2C3_ER_IRQHandler
+                0x080016ac                EXTI0_IRQHandler
+                0x080016ac                I2C2_EV_IRQHandler
+                0x080016ac                DMA1_Stream2_IRQHandler
+                0x080016ac                CAN1_RX0_IRQHandler
+                0x080016ac                FPU_IRQHandler
+                0x080016ac                OTG_HS_WKUP_IRQHandler
+                0x080016ac                CAN2_SCE_IRQHandler
+                0x080016ac                DMA2_Stream2_IRQHandler
+                0x080016ac                SPI1_IRQHandler
+                0x080016ac                TIM6_DAC_IRQHandler
+                0x080016ac                TIM1_BRK_TIM9_IRQHandler
+                0x080016ac                DCMI_IRQHandler
+                0x080016ac                CAN2_RX0_IRQHandler
+                0x080016ac                DMA2_Stream3_IRQHandler
+                0x080016ac                USART6_IRQHandler
+                0x080016ac                USART3_IRQHandler
+                0x080016ac                CAN1_RX1_IRQHandler
+                0x080016ac                UART5_IRQHandler
+                0x080016ac                DMA2_Stream0_IRQHandler
+                0x080016ac                TIM4_IRQHandler
+                0x080016ac                I2C1_EV_IRQHandler
+                0x080016ac                DMA1_Stream6_IRQHandler
+                0x080016ac                DMA1_Stream1_IRQHandler
+                0x080016ac                UART4_IRQHandler
+                0x080016ac                TIM3_IRQHandler
+                0x080016ac                RCC_IRQHandler
+                0x080016ac                TIM8_BRK_TIM12_IRQHandler
+                0x080016ac                Default_Handler
+                0x080016ac                EXTI15_10_IRQHandler
+                0x080016ac                ADC_IRQHandler
+                0x080016ac                DMA1_Stream7_IRQHandler
+                0x080016ac                TIM7_IRQHandler
+                0x080016ac                CAN2_TX_IRQHandler
+                0x080016ac                TIM5_IRQHandler
+                0x080016ac                DMA2_Stream7_IRQHandler
+                0x080016ac                I2C3_EV_IRQHandler
+                0x080016ac                EXTI9_5_IRQHandler
+                0x080016ac                RTC_WKUP_IRQHandler
+                0x080016ac                ETH_WKUP_IRQHandler
+                0x080016ac                SPI2_IRQHandler
+                0x080016ac                OTG_HS_EP1_IN_IRQHandler
+                0x080016ac                DMA1_Stream0_IRQHandler
+                0x080016ac                CAN1_TX_IRQHandler
+                0x080016ac                EXTI4_IRQHandler
+                0x080016ac                FSMC_IRQHandler
+                0x080016ac                ETH_IRQHandler
+                0x080016ac                OTG_HS_EP1_OUT_IRQHandler
+                0x080016ac                WWDG_IRQHandler
+                0x080016ac                TIM2_IRQHandler
+                0x080016ac                OTG_FS_WKUP_IRQHandler
+                0x080016ac                TIM1_TRG_COM_TIM11_IRQHandler
+                0x080016ac                OTG_HS_IRQHandler
+                0x080016ac                EXTI1_IRQHandler
+                0x080016ac                USART2_IRQHandler
+                0x080016ac                I2C2_ER_IRQHandler
+                0x080016ac                DMA2_Stream1_IRQHandler
+                0x080016ac                CAN1_SCE_IRQHandler
+                0x080016ac                FLASH_IRQHandler
+                0x080016ac                DMA2_Stream4_IRQHandler
+                0x080016ac                USART1_IRQHandler
+                0x080016ac                OTG_FS_IRQHandler
+                0x080016ac                SPI3_IRQHandler
+                0x080016ac                DMA1_Stream4_IRQHandler
+                0x080016ac                I2C1_ER_IRQHandler
+                0x080016ac                DMA2_Stream6_IRQHandler
+                0x080016ac                DMA1_Stream3_IRQHandler
+ .text.memset   0x080016ae       0x10 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
+                0x080016ae                memset
+ *fill*         0x080016be        0x2 
  .text.__libc_init_array
-                0x080016b8       0x48 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
-                0x080016b8                __libc_init_array
+                0x080016c0       0x48 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+                0x080016c0                __libc_init_array
  .text.__udivmoddi4
-                0x08001700      0x2f8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
-                0x08001700                __udivmoddi4
+                0x08001708      0x2f8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
+                0x08001708                __udivmoddi4
  *(.glue_7)
- .glue_7        0x080019f8        0x0 linker stubs
+ .glue_7        0x08001a00        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x080019f8        0x0 linker stubs
+ .glue_7t       0x08001a00        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x080019f8        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .eh_frame      0x08001a00        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  *(.init)
- .init          0x080019f8        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x080019f8                _init
- .init          0x080019fc        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
+ .init          0x08001a00        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x08001a00                _init
+ .init          0x08001a04        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
  *(.fini)
- .fini          0x08001a04        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
-                0x08001a04                _fini
- .fini          0x08001a08        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
-                0x08001a10                        . = ALIGN (0x4)
-                0x08001a10                        _etext = .
+ .fini          0x08001a0c        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crti.o
+                0x08001a0c                _fini
+ .fini          0x08001a10        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtn.o
+                0x08001a18                        . = ALIGN (0x4)
+                0x08001a18                        _etext = .
 
-.vfp11_veneer   0x08001a10        0x0
- .vfp11_veneer  0x08001a10        0x0 linker stubs
+.vfp11_veneer   0x08001a18        0x0
+ .vfp11_veneer  0x08001a18        0x0 linker stubs
 
-.v4_bx          0x08001a10        0x0
- .v4_bx         0x08001a10        0x0 linker stubs
+.v4_bx          0x08001a18        0x0
+ .v4_bx         0x08001a18        0x0 linker stubs
 
-.iplt           0x08001a10        0x0
- .iplt          0x08001a10        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+.iplt           0x08001a18        0x0
+ .iplt          0x08001a18        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.rodata         0x08001a10       0x10
-                0x08001a10                        . = ALIGN (0x4)
+.rodata         0x08001a18       0x10
+                0x08001a18                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.AHBPrescTable
-                0x08001a10       0x10 build/system_stm32f4xx.o
-                0x08001a10                AHBPrescTable
-                0x08001a20                        . = ALIGN (0x4)
+                0x08001a18       0x10 build/system_stm32f4xx.o
+                0x08001a18                AHBPrescTable
+                0x08001a28                        . = ALIGN (0x4)
 
-.ARM.extab      0x08001a20        0x0
-                0x08001a20                        . = ALIGN (0x4)
+.ARM.extab      0x08001a28        0x0
+                0x08001a28                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08001a20                        . = ALIGN (0x4)
+                0x08001a28                        . = ALIGN (0x4)
 
-.ARM            0x08001a20        0x8
-                0x08001a20                        . = ALIGN (0x4)
-                0x08001a20                        __exidx_start = .
+.ARM            0x08001a28        0x8
+                0x08001a28                        . = ALIGN (0x4)
+                0x08001a28                        __exidx_start = .
  *(.ARM.exidx*)
  .ARM.exidx.text.__udivmoddi4
-                0x08001a20        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
-                0x08001a28                        __exidx_end = .
-                0x08001a28                        . = ALIGN (0x4)
+                0x08001a28        0x8 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
+                0x08001a30                        __exidx_end = .
+                0x08001a30                        . = ALIGN (0x4)
 
-.preinit_array  0x08001a28        0x0
-                0x08001a28                        . = ALIGN (0x4)
-                0x08001a28                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08001a30        0x0
+                0x08001a30                        . = ALIGN (0x4)
+                0x08001a30                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08001a28                        PROVIDE (__preinit_array_end = .)
-                0x08001a28                        . = ALIGN (0x4)
+                0x08001a30                        PROVIDE (__preinit_array_end = .)
+                0x08001a30                        . = ALIGN (0x4)
 
-.init_array     0x08001a28        0x4
-                0x08001a28                        . = ALIGN (0x4)
-                0x08001a28                        PROVIDE (__init_array_start = .)
+.init_array     0x08001a30        0x4
+                0x08001a30                        . = ALIGN (0x4)
+                0x08001a30                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08001a28        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
-                0x08001a2c                        PROVIDE (__init_array_end = .)
-                0x08001a2c                        . = ALIGN (0x4)
+ .init_array    0x08001a30        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+                0x08001a34                        PROVIDE (__init_array_end = .)
+                0x08001a34                        . = ALIGN (0x4)
 
-.fini_array     0x08001a2c        0x4
-                0x08001a2c                        . = ALIGN (0x4)
+.fini_array     0x08001a34        0x4
+                0x08001a34                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08001a2c        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+ .fini_array    0x08001a34        0x4 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08001a30                        . = ALIGN (0x4)
-                0x08001a30                        _sidata = LOADADDR (.data)
+                0x08001a38                        . = ALIGN (0x4)
+                0x08001a38                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08001a30        0x0
- .rel.iplt      0x08001a30        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
+.rel.dyn        0x08001a38        0x0
+ .rel.iplt      0x08001a38        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.data           0x20000000        0xc load address 0x08001a30
+.data           0x20000000        0xc load address 0x08001a38
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -1541,19 +1558,19 @@ LOAD C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-non
  *(.RamFunc*)
                 0x2000000c                        . = ALIGN (0x4)
                 0x2000000c                        _edata = .
-                0x08001a3c                        _siccmram = LOADADDR (.ccmram)
+                0x08001a44                        _siccmram = LOADADDR (.ccmram)
 
 .tm_clone_table
-                0x2000000c        0x0 load address 0x08001a3c
+                0x2000000c        0x0 load address 0x08001a44
  .tm_clone_table
                 0x2000000c        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
  .tm_clone_table
                 0x2000000c        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtend.o
 
-.igot.plt       0x2000000c        0x0 load address 0x08001a3c
+.igot.plt       0x2000000c        0x0 load address 0x08001a44
  .igot.plt      0x2000000c        0x0 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 
-.ccmram         0x10000000        0x0 load address 0x08001a3c
+.ccmram         0x10000000        0x0 load address 0x08001a44
                 0x10000000                        . = ALIGN (0x4)
                 0x10000000                        _sccmram = .
  *(.ccmram)
@@ -1664,141 +1681,141 @@ LOAD C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-non
  .comment       0x00000045       0x46 build/stm32f4xx_hal.o
  .comment       0x00000045       0x46 build/system_stm32f4xx.o
 
-.debug_info     0x00000000     0xbdb8
- .debug_info    0x00000000      0xfda build/main.o
- .debug_info    0x00000fda      0x4d5 build/gpio.o
- .debug_info    0x000014af      0xe6b build/tim.o
- .debug_info    0x0000231a      0x157 build/stm32f4xx_it.o
- .debug_info    0x00002471      0x2eb build/stm32f4xx_hal_msp.o
- .debug_info    0x0000275c     0x41a0 build/stm32f4xx_hal_tim.o
- .debug_info    0x000068fc     0x1d97 build/stm32f4xx_hal_tim_ex.o
- .debug_info    0x00008693      0xc20 build/stm32f4xx_hal_rcc.o
- .debug_info    0x000092b3      0x848 build/stm32f4xx_hal_gpio.o
- .debug_info    0x00009afb     0x11e0 build/stm32f4xx_hal_cortex.o
- .debug_info    0x0000acdb      0xafa build/stm32f4xx_hal.o
- .debug_info    0x0000b7d5      0x5b3 build/system_stm32f4xx.o
- .debug_info    0x0000bd88       0x30 build/startup_stm32f407xx.o
+.debug_info     0x00000000     0xbbfe
+ .debug_info    0x00000000      0xfdf build/main.o
+ .debug_info    0x00000fdf      0x2eb build/gpio.o
+ .debug_info    0x000012ca      0xe96 build/tim.o
+ .debug_info    0x00002160      0x157 build/stm32f4xx_it.o
+ .debug_info    0x000022b7      0x2eb build/stm32f4xx_hal_msp.o
+ .debug_info    0x000025a2     0x41a0 build/stm32f4xx_hal_tim.o
+ .debug_info    0x00006742     0x1d97 build/stm32f4xx_hal_tim_ex.o
+ .debug_info    0x000084d9      0xc20 build/stm32f4xx_hal_rcc.o
+ .debug_info    0x000090f9      0x848 build/stm32f4xx_hal_gpio.o
+ .debug_info    0x00009941     0x11e0 build/stm32f4xx_hal_cortex.o
+ .debug_info    0x0000ab21      0xafa build/stm32f4xx_hal.o
+ .debug_info    0x0000b61b      0x5b3 build/system_stm32f4xx.o
+ .debug_info    0x0000bbce       0x30 build/startup_stm32f407xx.o
 
-.debug_abbrev   0x00000000     0x1963
- .debug_abbrev  0x00000000      0x295 build/main.o
- .debug_abbrev  0x00000295      0x160 build/gpio.o
- .debug_abbrev  0x000003f5      0x258 build/tim.o
- .debug_abbrev  0x0000064d       0x80 build/stm32f4xx_it.o
- .debug_abbrev  0x000006cd       0xd3 build/stm32f4xx_hal_msp.o
- .debug_abbrev  0x000007a0      0x2bd build/stm32f4xx_hal_tim.o
- .debug_abbrev  0x00000a5d      0x2b7 build/stm32f4xx_hal_tim_ex.o
- .debug_abbrev  0x00000d14      0x2de build/stm32f4xx_hal_rcc.o
- .debug_abbrev  0x00000ff2      0x22b build/stm32f4xx_hal_gpio.o
- .debug_abbrev  0x0000121d      0x3ca build/stm32f4xx_hal_cortex.o
- .debug_abbrev  0x000015e7      0x244 build/stm32f4xx_hal.o
- .debug_abbrev  0x0000182b      0x11b build/system_stm32f4xx.o
- .debug_abbrev  0x00001946       0x1d build/startup_stm32f407xx.o
+.debug_abbrev   0x00000000     0x18ea
+ .debug_abbrev  0x00000000      0x2a9 build/main.o
+ .debug_abbrev  0x000002a9       0xd3 build/gpio.o
+ .debug_abbrev  0x0000037c      0x258 build/tim.o
+ .debug_abbrev  0x000005d4       0x80 build/stm32f4xx_it.o
+ .debug_abbrev  0x00000654       0xd3 build/stm32f4xx_hal_msp.o
+ .debug_abbrev  0x00000727      0x2bd build/stm32f4xx_hal_tim.o
+ .debug_abbrev  0x000009e4      0x2b7 build/stm32f4xx_hal_tim_ex.o
+ .debug_abbrev  0x00000c9b      0x2de build/stm32f4xx_hal_rcc.o
+ .debug_abbrev  0x00000f79      0x22b build/stm32f4xx_hal_gpio.o
+ .debug_abbrev  0x000011a4      0x3ca build/stm32f4xx_hal_cortex.o
+ .debug_abbrev  0x0000156e      0x244 build/stm32f4xx_hal.o
+ .debug_abbrev  0x000017b2      0x11b build/system_stm32f4xx.o
+ .debug_abbrev  0x000018cd       0x1d build/startup_stm32f407xx.o
 
-.debug_loc      0x00000000     0x9ebb
- .debug_loc     0x00000000       0xbe build/main.o
- .debug_loc     0x000000be       0x38 build/gpio.o
- .debug_loc     0x000000f6      0x104 build/tim.o
- .debug_loc     0x000001fa       0x20 build/stm32f4xx_it.o
- .debug_loc     0x0000021a       0x2c build/stm32f4xx_hal_msp.o
- .debug_loc     0x00000246     0x60a7 build/stm32f4xx_hal_tim.o
- .debug_loc     0x000062ed     0x2309 build/stm32f4xx_hal_tim_ex.o
- .debug_loc     0x000085f6      0x712 build/stm32f4xx_hal_rcc.o
- .debug_loc     0x00008d08      0x60b build/stm32f4xx_hal_gpio.o
- .debug_loc     0x00009313      0x8ff build/stm32f4xx_hal_cortex.o
- .debug_loc     0x00009c12      0x1f9 build/stm32f4xx_hal.o
- .debug_loc     0x00009e0b       0xb0 build/system_stm32f4xx.o
+.debug_loc      0x00000000     0x9fd4
+ .debug_loc     0x00000000      0x1e3 build/main.o
+ .debug_loc     0x000001e3       0x2c build/gpio.o
+ .debug_loc     0x0000020f      0x104 build/tim.o
+ .debug_loc     0x00000313       0x20 build/stm32f4xx_it.o
+ .debug_loc     0x00000333       0x2c build/stm32f4xx_hal_msp.o
+ .debug_loc     0x0000035f     0x60a7 build/stm32f4xx_hal_tim.o
+ .debug_loc     0x00006406     0x2309 build/stm32f4xx_hal_tim_ex.o
+ .debug_loc     0x0000870f      0x712 build/stm32f4xx_hal_rcc.o
+ .debug_loc     0x00008e21      0x60b build/stm32f4xx_hal_gpio.o
+ .debug_loc     0x0000942c      0x8ff build/stm32f4xx_hal_cortex.o
+ .debug_loc     0x00009d2b      0x1f9 build/stm32f4xx_hal.o
+ .debug_loc     0x00009f24       0xb0 build/system_stm32f4xx.o
 
-.debug_aranges  0x00000000      0x960
+.debug_aranges  0x00000000      0x990
  .debug_aranges
-                0x00000000       0x38 build/main.o
+                0x00000000       0x68 build/main.o
  .debug_aranges
-                0x00000038       0x20 build/gpio.o
+                0x00000068       0x20 build/gpio.o
  .debug_aranges
-                0x00000058       0x38 build/tim.o
+                0x00000088       0x38 build/tim.o
  .debug_aranges
-                0x00000090       0x60 build/stm32f4xx_it.o
+                0x000000c0       0x60 build/stm32f4xx_it.o
  .debug_aranges
-                0x000000f0       0x20 build/stm32f4xx_hal_msp.o
+                0x00000120       0x20 build/stm32f4xx_hal_msp.o
  .debug_aranges
-                0x00000110      0x3d0 build/stm32f4xx_hal_tim.o
+                0x00000140      0x3d0 build/stm32f4xx_hal_tim.o
  .debug_aranges
-                0x000004e0      0x168 build/stm32f4xx_hal_tim_ex.o
+                0x00000510      0x168 build/stm32f4xx_hal_tim_ex.o
  .debug_aranges
-                0x00000648       0x88 build/stm32f4xx_hal_rcc.o
+                0x00000678       0x88 build/stm32f4xx_hal_rcc.o
  .debug_aranges
-                0x000006d0       0x58 build/stm32f4xx_hal_gpio.o
+                0x00000700       0x58 build/stm32f4xx_hal_gpio.o
  .debug_aranges
-                0x00000728       0xf8 build/stm32f4xx_hal_cortex.o
+                0x00000758       0xf8 build/stm32f4xx_hal_cortex.o
  .debug_aranges
-                0x00000820       0xf0 build/stm32f4xx_hal.o
+                0x00000850       0xf0 build/stm32f4xx_hal.o
  .debug_aranges
-                0x00000910       0x28 build/system_stm32f4xx.o
+                0x00000940       0x28 build/system_stm32f4xx.o
  .debug_aranges
-                0x00000938       0x28 build/startup_stm32f407xx.o
+                0x00000968       0x28 build/startup_stm32f407xx.o
 
-.debug_ranges   0x00000000      0x8b0
- .debug_ranges  0x00000000       0x28 build/main.o
- .debug_ranges  0x00000028       0x10 build/gpio.o
- .debug_ranges  0x00000038       0x28 build/tim.o
- .debug_ranges  0x00000060       0x50 build/stm32f4xx_it.o
- .debug_ranges  0x000000b0       0x10 build/stm32f4xx_hal_msp.o
- .debug_ranges  0x000000c0      0x3c0 build/stm32f4xx_hal_tim.o
- .debug_ranges  0x00000480      0x158 build/stm32f4xx_hal_tim_ex.o
- .debug_ranges  0x000005d8       0x90 build/stm32f4xx_hal_rcc.o
- .debug_ranges  0x00000668       0x48 build/stm32f4xx_hal_gpio.o
- .debug_ranges  0x000006b0       0xe8 build/stm32f4xx_hal_cortex.o
- .debug_ranges  0x00000798       0xe0 build/stm32f4xx_hal.o
- .debug_ranges  0x00000878       0x18 build/system_stm32f4xx.o
- .debug_ranges  0x00000890       0x20 build/startup_stm32f407xx.o
+.debug_ranges   0x00000000      0x8e0
+ .debug_ranges  0x00000000       0x58 build/main.o
+ .debug_ranges  0x00000058       0x10 build/gpio.o
+ .debug_ranges  0x00000068       0x28 build/tim.o
+ .debug_ranges  0x00000090       0x50 build/stm32f4xx_it.o
+ .debug_ranges  0x000000e0       0x10 build/stm32f4xx_hal_msp.o
+ .debug_ranges  0x000000f0      0x3c0 build/stm32f4xx_hal_tim.o
+ .debug_ranges  0x000004b0      0x158 build/stm32f4xx_hal_tim_ex.o
+ .debug_ranges  0x00000608       0x90 build/stm32f4xx_hal_rcc.o
+ .debug_ranges  0x00000698       0x48 build/stm32f4xx_hal_gpio.o
+ .debug_ranges  0x000006e0       0xe8 build/stm32f4xx_hal_cortex.o
+ .debug_ranges  0x000007c8       0xe0 build/stm32f4xx_hal.o
+ .debug_ranges  0x000008a8       0x18 build/system_stm32f4xx.o
+ .debug_ranges  0x000008c0       0x20 build/startup_stm32f407xx.o
 
-.debug_line     0x00000000     0x92c8
- .debug_line    0x00000000      0x414 build/main.o
- .debug_line    0x00000414      0x1ee build/gpio.o
- .debug_line    0x00000602      0x3b8 build/tim.o
- .debug_line    0x000009ba      0x13d build/stm32f4xx_it.o
- .debug_line    0x00000af7      0x198 build/stm32f4xx_hal_msp.o
- .debug_line    0x00000c8f     0x4757 build/stm32f4xx_hal_tim.o
- .debug_line    0x000053e6     0x1a89 build/stm32f4xx_hal_tim_ex.o
- .debug_line    0x00006e6f      0xc0b build/stm32f4xx_hal_rcc.o
- .debug_line    0x00007a7a      0x737 build/stm32f4xx_hal_gpio.o
- .debug_line    0x000081b1      0x86c build/stm32f4xx_hal_cortex.o
- .debug_line    0x00008a1d      0x5a9 build/stm32f4xx_hal.o
- .debug_line    0x00008fc6      0x28f build/system_stm32f4xx.o
- .debug_line    0x00009255       0x73 build/startup_stm32f407xx.o
+.debug_line     0x00000000     0x92fb
+ .debug_line    0x00000000      0x49a build/main.o
+ .debug_line    0x0000049a      0x18b build/gpio.o
+ .debug_line    0x00000625      0x3c8 build/tim.o
+ .debug_line    0x000009ed      0x13d build/stm32f4xx_it.o
+ .debug_line    0x00000b2a      0x198 build/stm32f4xx_hal_msp.o
+ .debug_line    0x00000cc2     0x4757 build/stm32f4xx_hal_tim.o
+ .debug_line    0x00005419     0x1a89 build/stm32f4xx_hal_tim_ex.o
+ .debug_line    0x00006ea2      0xc0b build/stm32f4xx_hal_rcc.o
+ .debug_line    0x00007aad      0x737 build/stm32f4xx_hal_gpio.o
+ .debug_line    0x000081e4      0x86c build/stm32f4xx_hal_cortex.o
+ .debug_line    0x00008a50      0x5a9 build/stm32f4xx_hal.o
+ .debug_line    0x00008ff9      0x28f build/system_stm32f4xx.o
+ .debug_line    0x00009288       0x73 build/startup_stm32f407xx.o
 
-.debug_str      0x00000000     0x3079
- .debug_str     0x00000000     0x3079 build/main.o
-                                0xa93 (size before relaxing)
- .debug_str     0x00003079      0x346 build/gpio.o
- .debug_str     0x00003079      0xa67 build/tim.o
- .debug_str     0x00003079      0x1fb build/stm32f4xx_it.o
- .debug_str     0x00003079      0x287 build/stm32f4xx_hal_msp.o
- .debug_str     0x00003079     0x16cb build/stm32f4xx_hal_tim.o
- .debug_str     0x00003079      0xed7 build/stm32f4xx_hal_tim_ex.o
- .debug_str     0x00003079      0x6d2 build/stm32f4xx_hal_rcc.o
- .debug_str     0x00003079      0x4ac build/stm32f4xx_hal_gpio.o
- .debug_str     0x00003079      0xc41 build/stm32f4xx_hal_cortex.o
- .debug_str     0x00003079      0xb30 build/stm32f4xx_hal.o
- .debug_str     0x00003079      0x341 build/system_stm32f4xx.o
- .debug_str     0x00003079       0x4e build/startup_stm32f407xx.o
+.debug_str      0x00000000     0x30cb
+ .debug_str     0x00000000     0x30cb build/main.o
+                                0xa2b (size before relaxing)
+ .debug_str     0x000030cb      0x27b build/gpio.o
+ .debug_str     0x000030cb      0xa67 build/tim.o
+ .debug_str     0x000030cb      0x1fb build/stm32f4xx_it.o
+ .debug_str     0x000030cb      0x287 build/stm32f4xx_hal_msp.o
+ .debug_str     0x000030cb     0x16cb build/stm32f4xx_hal_tim.o
+ .debug_str     0x000030cb      0xed7 build/stm32f4xx_hal_tim_ex.o
+ .debug_str     0x000030cb      0x6d2 build/stm32f4xx_hal_rcc.o
+ .debug_str     0x000030cb      0x4ac build/stm32f4xx_hal_gpio.o
+ .debug_str     0x000030cb      0xc41 build/stm32f4xx_hal_cortex.o
+ .debug_str     0x000030cb      0xb30 build/stm32f4xx_hal.o
+ .debug_str     0x000030cb      0x341 build/system_stm32f4xx.o
+ .debug_str     0x000030cb       0x4e build/startup_stm32f407xx.o
 
-.debug_frame    0x00000000     0x1834
- .debug_frame   0x00000000       0x70 build/main.o
- .debug_frame   0x00000070       0x34 build/gpio.o
- .debug_frame   0x000000a4       0x78 build/tim.o
- .debug_frame   0x0000011c       0xa8 build/stm32f4xx_it.o
- .debug_frame   0x000001c4       0x28 build/stm32f4xx_hal_msp.o
- .debug_frame   0x000001ec      0xb10 build/stm32f4xx_hal_tim.o
- .debug_frame   0x00000cfc      0x418 build/stm32f4xx_hal_tim_ex.o
- .debug_frame   0x00001114      0x16c build/stm32f4xx_hal_rcc.o
- .debug_frame   0x00001280       0xd8 build/stm32f4xx_hal_gpio.o
- .debug_frame   0x00001358      0x214 build/stm32f4xx_hal_cortex.o
- .debug_frame   0x0000156c      0x1ec build/stm32f4xx_hal.o
- .debug_frame   0x00001758       0x30 build/system_stm32f4xx.o
- .debug_frame   0x00001788       0x20 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
- .debug_frame   0x000017a8       0x2c C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
- .debug_frame   0x000017d4       0x2c C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x00001800       0x34 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
+.debug_frame    0x00000000     0x18ac
+ .debug_frame   0x00000000       0xf4 build/main.o
+ .debug_frame   0x000000f4       0x28 build/gpio.o
+ .debug_frame   0x0000011c       0x78 build/tim.o
+ .debug_frame   0x00000194       0xa8 build/stm32f4xx_it.o
+ .debug_frame   0x0000023c       0x28 build/stm32f4xx_hal_msp.o
+ .debug_frame   0x00000264      0xb10 build/stm32f4xx_hal_tim.o
+ .debug_frame   0x00000d74      0x418 build/stm32f4xx_hal_tim_ex.o
+ .debug_frame   0x0000118c      0x16c build/stm32f4xx_hal_rcc.o
+ .debug_frame   0x000012f8       0xd8 build/stm32f4xx_hal_gpio.o
+ .debug_frame   0x000013d0      0x214 build/stm32f4xx_hal_cortex.o
+ .debug_frame   0x000015e4      0x1ec build/stm32f4xx_hal.o
+ .debug_frame   0x000017d0       0x30 build/system_stm32f4xx.o
+ .debug_frame   0x00001800       0x20 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x00001820       0x2c C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libc_nano.a(libc_a-init.o)
+ .debug_frame   0x0000184c       0x2c C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00001878       0x34 C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard\libgcc.a(_udivmoddi4.o)
 
 .debug_line_str
                 0x00000000       0xd5
@@ -1925,14 +1942,10 @@ HAL_GPIO_EXTI_IRQHandler                          build/stm32f4xx_hal_gpio.o
 HAL_GPIO_Init                                     build/stm32f4xx_hal_gpio.o
                                                   build/stm32f4xx_hal_rcc.o
                                                   build/tim.o
-                                                  build/gpio.o
-                                                  build/main.o
 HAL_GPIO_LockPin                                  build/stm32f4xx_hal_gpio.o
 HAL_GPIO_ReadPin                                  build/stm32f4xx_hal_gpio.o
 HAL_GPIO_TogglePin                                build/stm32f4xx_hal_gpio.o
 HAL_GPIO_WritePin                                 build/stm32f4xx_hal_gpio.o
-                                                  build/gpio.o
-                                                  build/main.o
 HAL_GetDEVID                                      build/stm32f4xx_hal.o
 HAL_GetHalVersion                                 build/stm32f4xx_hal.o
 HAL_GetREVID                                      build/stm32f4xx_hal.o
@@ -2183,7 +2196,6 @@ MX_GPIO_Init                                      build/gpio.o
 MX_TIM2_Init                                      build/tim.o
                                                   build/main.o
 MemManage_Handler                                 build/stm32f4xx_it.o
-Motor_SetDuty                                     build/main.o
 NMI_Handler                                       build/stm32f4xx_it.o
 OTG_FS_IRQHandler                                 build/startup_stm32f407xx.o
 OTG_FS_WKUP_IRQHandler                            build/startup_stm32f407xx.o
@@ -2248,6 +2260,11 @@ TIM_OC2_SetConfig                                 build/stm32f4xx_hal_tim.o
                                                   build/stm32f4xx_hal_tim_ex.o
 TIM_TI1_SetConfig                                 build/stm32f4xx_hal_tim.o
                                                   build/stm32f4xx_hal_tim_ex.o
+Torque_Brake                                      build/main.o
+Torque_Forward                                    build/main.o
+Torque_Reverse                                    build/main.o
+Torque_Set                                        build/main.o
+Torque_Stop                                       build/main.o
 UART4_IRQHandler                                  build/startup_stm32f407xx.o
 UART5_IRQHandler                                  build/startup_stm32f407xx.o
 USART1_IRQHandler                                 build/startup_stm32f407xx.o
@@ -2256,6 +2273,8 @@ USART3_IRQHandler                                 build/startup_stm32f407xx.o
 USART6_IRQHandler                                 build/startup_stm32f407xx.o
 UsageFault_Handler                                build/stm32f4xx_it.o
 WWDG_IRQHandler                                   build/startup_stm32f407xx.o
+XN_SetDuty                                        build/main.o
+XP_SetDuty                                        build/main.o
 _ITM_deregisterTMCloneTable                       C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 _ITM_registerTMCloneTable                         C:/Users/rawal/Downloads/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7e-m+fp/hard/crtbegin.o
 _Min_Stack_Size                                   build/sysmem.o

@@ -55,8 +55,8 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* IN1 = TIM2_CH3 = PA2
-   IN2 = TIM2_CH1 = PA0 */
+/* IN2 = TIM2_CH3 = PA2
+   IN1 = TIM2_CH1 = PA0 */
 
 void XP_SetDuty(uint8_t percent)
 {
@@ -146,8 +146,8 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
 /* Both HIGH first */
-XN_SetDuty(100);
-XP_SetDuty(100);
+// XN_SetDuty(100);
+// XP_SetDuty(100);
 HAL_Delay(5);   /* 5ms delay */
 
 HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
@@ -168,7 +168,7 @@ HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 
     Torque_Brake();
 
-    Torque_Reverse(50);   /* Reverse = reverse magnetic field */
+    Torque_Reverse(50);   
     HAL_Delay(3000);
 
     Torque_Brake();

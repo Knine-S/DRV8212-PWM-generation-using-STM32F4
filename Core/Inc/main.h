@@ -57,10 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define TIM2_CH1_IN2_Pin GPIO_PIN_0
-#define TIM2_CH1_IN2_GPIO_Port GPIOA
-#define TIM2_CH3_IN1_Pin GPIO_PIN_2
-#define TIM2_CH3_IN1_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 
